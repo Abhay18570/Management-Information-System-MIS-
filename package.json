@@ -1,0 +1,23 @@
+{
+  "name": "codeb-mis-invoicing",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Code-B MIS and Invoicing System — Landing Page (Frontend, React + Vite)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "axios": "^1.19.0",
+    "bootstrap": "^5.3.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.1"
+  }
+}
