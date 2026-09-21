@@ -1,3 +1,4 @@
+import ThemeToggle from './ThemeToggle.jsx'
 import { useEffect, useState } from 'react'
 import DashboardIcon from './DashboardIcon.jsx'
 import { getStoredUser } from '../utils/authStorage.js'
@@ -31,6 +32,7 @@ function DashboardNavbar({ onMenuClick, title = 'Dashboard', subtitle = 'Overvie
       </div>
       <div className="dashboard-navbar-actions">
         {children}
+        <ThemeToggle />
         <label className="dashboard-search"><DashboardIcon name="search" size={17} /><span className="visually-hidden">Search dashboard</span><input type="search" placeholder="Search" /></label>
         <button className="dashboard-action-button" type="button" aria-label="Notifications"><DashboardIcon name="bell" size={19} /><span className="notification-dot" /></button>
         <div className="dashboard-user"><span className="user-avatar"><DashboardIcon name="profile" size={18} /></span><span className="user-name">{userName}</span></div>

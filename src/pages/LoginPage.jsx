@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import AuthShell from '../components/AuthShell.jsx'
+import PasswordInput from '../components/PasswordInput.jsx'
 import api, { getApiErrorMessage } from '../services/api.js'
 import { getStoredToken, saveStoredToken, saveStoredUser } from '../utils/authStorage.js'
 
@@ -52,9 +53,9 @@ function LoginPage() {
   return (
     <AuthShell eyebrow="Welcome back" title="Login to your account" subtitle="Enter your details to continue to Code-B MIS.">
       {apiError && <div className="alert alert-danger auth-alert" role="alert">{apiError}</div>}
-      <form className="auth-form" onSubmit={handleSubmit} noValidate>
+      <form aria-busy={loading} className="auth-form" onSubmit={handleSubmit} noValidate>
         <div><label htmlFor="login-email">Email</label><input id="login-email" name="email" type="email" value={form.email} onChange={updateField} placeholder="you@company.com" autoComplete="email" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'login-email-error' : undefined} />{errors.email && <span className="field-error" id="login-email-error">{errors.email}</span>}</div>
-        <div><label htmlFor="login-password">Password</label><input id="login-password" name="password" type="password" value={form.password} onChange={updateField} placeholder="Enter your password" autoComplete="current-password" aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? 'login-password-error' : undefined} />{errors.password && <span className="field-error" id="login-password-error">{errors.password}</span>}</div>
+        <div><label htmlFor="login-password">Password</label><PasswordInput id="login-password" name="password" value={form.password} onChange={updateField} placeholder="Enter your password" autoComplete="current-password" aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? 'login-password-error' : undefined} />{errors.password && <span className="field-error" id="login-password-error">{errors.password}</span>}</div>
         <div className="auth-options">
           <label className="check-label"><input type="checkbox" name="remember" /> Remember Me</label>
           <button className="text-button" type="button">Forgot Password?</button>
